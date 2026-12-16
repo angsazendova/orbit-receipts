@@ -22,7 +22,7 @@ Open the localhost URL printed by Vite. **Merchant → Create testnet invoice �
 | Deployment transaction | [`5912bd2f…515c4f`](https://stellar.expert/explorer/testnet/tx/5912bd2faf390c29c03ac38226a5e7cb5a1ecb320a41ab8aa593100ea3515c4f) |
 | WASM upload | [`e16208dd…5cd9ba`](https://stellar.expert/explorer/testnet/tx/e16208ddcf45315b1272036236edacb44ea8f4abbf893f731892db29775cd9ba) |
 | Verified browser E2E payment | [`2d7e2738…2068e5`](https://stellar.expert/explorer/testnet/tx/2d7e27386fa8e2dd3980211ab98a2afdb04f331777052ef164506015ff2068e5), invoice `7452007778198495473`, ledger `6274933` |
-| Recorded demo payment | [`d4898f34…8e0bcc`](https://stellar.expert/explorer/testnet/tx/d4898f34c41fb757e9ba6c69b8a7a2a37c97680549cea0984795317be38e0bcc), invoice `17592059057083634509`, ledger `6274937` |
+| Recorded demo payment | [`d9afebff…f12dcb`](https://stellar.expert/explorer/testnet/tx/d9afebffa1b9a650a844bac3499fa8618adba4799ef464b01769dd2816f12dcb), invoice `105834484062303271`, ledger `6274966` |
 
 Watch the [77-second live Testnet walkthrough](demo/demo.mp4).
 
