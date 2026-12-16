@@ -21,6 +21,8 @@ test('creates equal invoices, pays the shared muxed checkout, and verifies the l
   const route = await page.locator('dd[title^=W]').getAttribute('title')
   expect(route && new Address(route).type).toBe('muxedContract')
   expect(route).not.toBe(firstRoute)
+  await expect(page.getByRole('button', { name: /Copy payment route/ }).locator('svg')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Copy checkout link' }).locator('svg')).toBeVisible()
   await page.getByRole('button', { name: 'Open checkout' }).click()
   const link = page.url()
   const id = new URL(link).searchParams.get('invoice')!

@@ -19,6 +19,7 @@ let loadId = ''
 let view: 'merchant' | 'checkout' = new URLSearchParams(location.search).has('invoice') ? 'checkout' : 'merchant'
 
 const arrow = '<span aria-hidden="true">↗</span>'
+const copyIcon = '<svg class="copy-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.4"/><path d="M3.5 10.5h-.25a1.25 1.25 0 0 1-1.25-1.25v-6A1.25 1.25 0 0 1 3.25 2h6a1.25 1.25 0 0 1 1.25 1.25v.25"/></svg>'
 const orbit = `<svg class="orbital" viewBox="0 0 420 225" aria-hidden="true">
   <defs><pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d7ff75" opacity=".24"/></pattern><radialGradient id="glow"><stop stop-color="#5c7829" stop-opacity=".8"/><stop offset="1" stop-color="#25351c" stop-opacity="0"/></radialGradient></defs>
   <rect width="420" height="225" fill="url(#dots)"/><ellipse cx="248" cy="118" rx="163" ry="107" fill="url(#glow)"/>
@@ -56,13 +57,13 @@ function render() {
         <section class="panel receipt" aria-labelledby="receipt-title">
           <div class="panel-kicker">03 / VERIFY</div><h2 id="receipt-title">Invoice receipt</h2>
           ${active && invoice && route ? `<div class="ticket"><div class="ticket-header"><span class="ticket-label">${esc(invoice.reference)}</span><span class="badge ${paid ? 'paid' : 'pending'}" data-testid="paid-status">${paid ? '● PAID' : '○ AWAITING PAYMENT'}</span></div><div class="total">${formatAmount(invoice.amount)} <span>XLM</span></div><dl>
-            <div><dt>Invoice ID</dt><dd>${active.id}</dd></div><div><dt>Payment route</dt><dd title="${route}"><button class="inline" id="copy-route" title="Copy payment route">${short(route)} <span aria-hidden="true">⧉</span></button></dd></div>
+            <div><dt>Invoice ID</dt><dd>${active.id}</dd></div><div><dt>Payment route</dt><dd title="${route}"><button class="inline" id="copy-route" title="Copy payment route" aria-label="Copy payment route: ${short(route)}">${short(route)} ${copyIcon}</button></dd></div>
             <div><dt>Merchant</dt><dd><a href="${explorer}/account/${invoice.merchant}" target="_blank" rel="noreferrer">${short(invoice.merchant)} ${arrow}</a></dd></div>
             ${invoice.payer ? `<div><dt>Payer</dt><dd><a href="${explorer}/account/${invoice.payer}" target="_blank" rel="noreferrer">${short(invoice.payer)} ${arrow}</a></dd></div>` : ''}
             ${invoice.paid_ledger ? `<div><dt>Paid ledger</dt><dd>${invoice.paid_ledger}</dd></div>` : ''}
           </dl></div><div class="actions">
             ${paid ? (active.hash ? `<a class="text-link" href="${explorer}/tx/${active.hash}" target="_blank" rel="noreferrer">Verify payment transaction ${arrow}</a>` : `<a class="text-link" href="${explorer}/ledger/${invoice.paid_ledger}" target="_blank" rel="noreferrer">View paid ledger ${arrow}</a>`) :
-              `<button class="secondary compact" id="copy-link" ${busy ? 'disabled' : ''}>Copy checkout link <span aria-hidden="true">⧉</span></button>${view === 'merchant' ? '<button class="text-link" id="open-checkout">Open checkout →</button>' : ''}`}
+              `<button class="secondary compact" id="copy-link" ${busy ? 'disabled' : ''}>Copy checkout link ${copyIcon}</button>${view === 'merchant' ? '<button class="text-link" id="open-checkout">Open checkout →</button>' : ''}`}
           </div><p class="hint">${paid ? 'Payment matched on-chain and forwarded to the merchant in one transaction.' : 'Use this checkout link; a raw token transfer will not update the invoice.'}</p>` :
             '<div class="placeholder"><span aria-hidden="true">✳</span><strong>No invoice selected</strong><p>Create or open an invoice to see its route and payment status.</p></div>'}
         </section>

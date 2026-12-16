@@ -23,6 +23,6 @@ The demo uses live Stellar Testnet, native test XLM and disposable accounts. It 
 
 - **Repository:** https://github.com/angsazendova/orbit-receipts
 - **Contract:** https://stellar.expert/explorer/testnet/contract/CAQ4FIBCO63W2D6ZZ4NSNM7NLLHLHNGJOXDXTXB25FXFQNE4MREMR3EM
-- **Recorded checkout transaction:** https://stellar.expert/explorer/testnet/tx/d4898f34c41fb757e9ba6c69b8a7a2a37c97680549cea0984795317be38e0bcc
+- **Recorded checkout transaction:** https://stellar.expert/explorer/testnet/tx/d9afebffa1b9a650a844bac3499fa8618adba4799ef464b01769dd2816f12dcb
 - **Demo MP4:** [demo/demo.mp4](demo/demo.mp4)
 - **Submission state:** Copy only. Nothing has been registered or submitted to DoraHacks from this build.
